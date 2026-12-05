@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zineb Zreidi</title>
+<meta name="description" content="Zineb Zreidi, supply chain pharmaceutique, Casablanca.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#0e2133">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e2133;--bg2:#1b4258;--ink:#eaf1f3;--mut:#9db4bd;--sea:#a9d6cf;--rose:#f0bfc8;--line:rgba(234,241,243,.14);--d:'Instrument Serif',Georgia,serif;--b:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(170deg,var(--bg),var(--bg2) 140%) fixed;color:var(--ink);font:400 17px/1.7 var(--b);overflow-x:hidden}
+html[lang=fr] .en,html[lang=en] .fr{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--sea),var(--rose));z-index:60}
+main,nav,footer{position:relative;z-index:1}
+/* loader */
+#ld{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:26px;background:radial-gradient(circle at 50% 40%,#1b4258,#08141f);transition:opacity 1s,transform 1.2s,visibility 1s}
+#ld.out{opacity:0;transform:scale(1.15);visibility:hidden}
+.sp{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.sp::before,.sp::after,.sp i{content:"";position:absolute;border-radius:50%}
+.sp::before{inset:0;border:2px solid transparent;border-top-color:var(--sea);border-right-color:var(--sea);animation:rot 1.1s linear infinite}
+.sp::after{inset:16px;border:2px solid transparent;border-bottom-color:var(--rose);animation:rot 1.7s linear infinite reverse}
+.sp i{inset:-12px;border:1px dashed var(--line);animation:rot 14s linear infinite}
+.sp b{font:italic 400 52px var(--d)}
+#ld.rdy .sp::before,#ld.rdy .sp::after{animation-duration:6s}
+.pc{font-size:14px;letter-spacing:.12em;color:var(--mut);min-height:48px}
+#go{display:none;font:500 16px var(--b);color:#0e2133;background:linear-gradient(90deg,var(--sea),var(--rose));border:0;border-radius:99px;padding:14px 34px;cursor:pointer;animation:pop .8s both,glow 2.4s 1s infinite}
+#ld.rdy #go{display:block}#ld.rdy .pc{display:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@keyframes glow{50%{box-shadow:0 0 0 14px rgba(169,214,207,.14)}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:linear-gradient(var(--bg),transparent)}
+nav .lg{font:italic 26px var(--d);text-decoration:none}
+nav div{display:flex;gap:22px;align-items:center;font-size:15px}
+nav a{text-decoration:none;color:var(--mut);transition:color .3s}nav a:hover{color:var(--ink)}
+.bt{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 14px;font:500 14px var(--b);cursor:pointer;transition:border-color .3s}
+.bt:hover{border-color:var(--sea)}
+#mu{display:flex;gap:3px;align-items:flex-end;height:30px;width:42px;justify-content:center;align-items:center}
+#mu s{width:3px;height:6px;background:var(--sea);border-radius:2px}
+#mu.pl s{animation:eq .9s ease-in-out infinite alternate}
+#mu.pl s:nth-child(2){animation-delay:.25s}#mu.pl s:nth-child(3){animation-delay:.5s}#mu.pl s:nth-child(4){animation-delay:.15s}
+@keyframes eq{to{height:18px}}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:4vw;padding:110px 6vw 60px;max-width:1300px;margin:auto}
+.nm{font:400 clamp(72px,13vw,190px)/.86 var(--d);letter-spacing:-.02em}
+.nm span{display:block}.nm span+span{font-style:italic;margin-left:.5em;color:var(--sea)}
+.nm i{display:inline-block;opacity:0;font-style:inherit}
+body.on .nm i{animation:up 1.1s var(--d) both cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(70%) rotate(5deg)}to{opacity:1;transform:none}}
+.role{margin-top:34px;font-size:20px;max-width:30ch;color:var(--mut);opacity:0}
+.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;opacity:0}
+body.on .role{animation:fade 1.2s 1.6s both}body.on .cta{animation:fade 1.2s 1.9s both}
+@keyframes fade{to{opacity:1}}
+.cta a{padding:12px 26px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:500;transition:.3s}
+.cta a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cta a:hover{transform:translateY(-3px);border-color:var(--rose)}
+.phw{position:relative;justify-self:center;width:min(380px,78vw);aspect-ratio:4/5;opacity:0;perspective:900px}
+body.on .phw{animation:fade 1.6s 1s both}
+.phw::before{content:"";position:absolute;inset:-18px;border:1px dashed var(--sea);opacity:.45;border-radius:999px 999px 44px 44px;animation:br 6s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.035);opacity:.8}}
+.ph{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;background:linear-gradient(160deg,var(--bg2),#0a1a28);display:grid;place-items:center;transition:transform .2s;box-shadow:0 40px 80px -30px #000}
+.ph em{font:italic 160px var(--d);color:var(--sea);opacity:.5}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;width:62px;height:24px;border-radius:99px;background:linear-gradient(90deg,var(--sea) 50%,var(--rose) 50%);box-shadow:0 10px 24px -8px #000;animation:fl 7s ease-in-out infinite}
+.cap:nth-of-type(1){top:6%;left:-40px;--r:-28deg}.cap:nth-of-type(2){bottom:12%;right:-34px;--r:35deg;animation-delay:-3s;scale:.8}
+@keyframes fl{50%{transform:translateY(-18px) rotate(var(--r))}}
+/* sections */
+section{max-width:1100px;margin:auto;padding:110px 6vw}
+h2{font:400 clamp(40px,6vw,76px)/1 var(--d);margin-bottom:34px}
+h2 i{color:var(--rose)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.ab p{color:var(--mut)}.ab p:first-child{font:400 clamp(24px,3vw,34px)/1.3 var(--d);color:var(--ink)}
+.fw{overflow-x:auto;margin-top:20px}
+.fw svg{min-width:680px;width:100%;display:block}
+.fw text{fill:var(--ink);font:500 15px var(--b);text-anchor:middle}
+.fw .ln{stroke:var(--sea);stroke-width:2;stroke-dasharray:6 9;fill:none;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-30}}
+.fw circle.n{fill:var(--bg);stroke:var(--sea);stroke-width:2}
+.fw circle.h{fill:none;stroke:var(--rose);animation:pu 2.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{from{transform:scale(.8);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.sk{list-style:none;padding:0}
+.sk li{display:grid;grid-template-columns:1fr 1.1fr;gap:4vw;padding:26px 0;border-top:1px solid var(--line);transition:padding .4s}
+.sk li:hover{padding-left:18px}
+.sk b{font:400 clamp(26px,3.4vw,40px)/1.1 var(--d)}.sk span{color:var(--mut)}
+.tl{border-left:1px solid var(--line);margin-left:6px}
+.tl div{position:relative;padding:0 0 38px 34px}
+.tl div::before{content:"";position:absolute;left:-6px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--rose)}
+.tl h3{font:400 30px var(--d)}.tl small{color:var(--sea);font-size:15px}.tl p{color:var(--mut);max-width:52ch}
+.ct a{display:block;font:italic 400 clamp(34px,6vw,76px)/1.15 var(--d);text-decoration:none;border-bottom:1px solid var(--line);padding:10px 0;transition:.4s}
+.ct a:hover{color:var(--rose);padding-left:20px}
+.qr{margin-top:48px;display:flex;align-items:center;gap:22px;color:var(--mut)}.qr img{border-radius:22px;box-shadow:0 20px 50px -20px #000;transition:transform .5s}.qr img:hover{transform:rotate(-3deg) scale(1.05)}
+footer{text-align:center;padding:60px 5vw 80px;color:var(--mut);font-size:15px}
+@media(max-width:800px){.hero,.ab,.sk li{grid-template-columns:1fr}.hero{padding-top:100px}nav div a{display:none}.phw{order:-1;width:min(260px,62vw);margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="pg"></div><canvas id="bg"></canvas>
+
+<div id="ld">
+  <div class="sp"><i></i><b>Z</b></div>
+  <p class="pc">0%</p>
+  <button id="go"><span class="fr">Entrer</span><span class="en">Enter</span></button>
+</div>
+
+<nav>
+  <a class="lg" href="#top">Zineb</a>
+  <div>
+    <a href="#about"><span class="fr">À propos</span><span class="en">About</span></a>
+    <a href="#chain">Supply chain</a>
+    <a href="#path"><span class="fr">Parcours</span><span class="en">Path</span></a>
+    <a href="#contact">Contact</a>
+    <button class="bt" id="lang" aria-label="Language">EN</button>
+    <button class="bt" id="mu" aria-label="Music"><s></s><s></s><s></s><s></s></button>
+  </div>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <div>
+    <h1 class="nm"><span>Zineb</span><span>Zreidi</span></h1>
+    <p class="role"><span class="fr">Supply chain pharmaceutique. Je m'assure que le bon médicament arrive au bon endroit, au bon moment.</span><span class="en">Pharmaceutical supply chain. I make sure the right medicine reaches the right place at the right time.</span></p>
+    <div class="cta">
+      <a href="#contact"><span class="fr">Me contacter</span><span class="en">Get in touch</span></a>
+      <a href="zineb-cv.pdf" download><span class="fr">Télécharger mon CV</span><span class="en">Download my CV</span></a>
+    </div>
+  </div>
+  <div class="phw" id="phw">
+    <span class="cap"></span><span class="cap"></span>
+    <div class="ph" id="ph"><em>Z</em><img src="zineb.jpg" alt="Zineb Zreidi" onerror="this.remove()"></div>
+  </div>
+</header>
+
+<section id="about">
+  <h2><span class="fr">Casablanca,<br><i>puis Liège, puis le monde.</i></span><span class="en">Casablanca,<br><i>then Liège, then the world.</i></span></h2>
+  <div class="ab">
+    <p><span class="fr">Derrière chaque boîte de médicaments, il y a une chaîne que personne ne voit. C'est elle que je fais tourner.</span><span class="en">Behind every box of medicine there is a chain nobody sees. I keep it running.</span></p>
+    <p><span class="fr">Formée à l'Université de Liège, je travaille aujourd'hui dans la supply chain pharmaceutique depuis Casablanca. J'aime les systèmes qui tiennent debout, les chiffres qui disent la vérité et le contenu que je crée à côté.</span><span class="en">Trained at the Université de Liège, I now work in pharmaceutical supply chain from Casablanca. I like systems that hold up, numbers that tell the truth, and the content I create on the side.</span></p>
+  </div>
+</section>
+
+<section id="chain">
+  <h2><span class="fr">Le voyage d'une <i>boîte</i></span><span class="en">The journey of a <i>box</i></span></h2>
+  <div class="fw"><svg viewBox="0 0 900 190" role="img" aria-label="Supply chain">
+    <path id="rt" class="ln" d="M90 80H810"/>
+    <g id="nodes"></g>
+    <rect width="38" height="15" rx="7.5" x="-19" y="-7.5" fill="#f0bfc8"><animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#rt"/></animateMotion></rect>
+  </svg></div>
+</section>
+
+<section id="skills">
+  <h2><span class="fr">Ce que je <i>maîtrise</i></span><span class="en">What I <i>do well</i></span></h2>
+  <ul class="sk">
+    <li><b><span class="fr">Chaîne du froid</span><span class="en">Cold chain</span></b><span><span class="fr">Températures maîtrisées de l'usine au comptoir, conformité BPD incluse.</span><span class="en">Controlled temperatures from factory to counter, GDP compliance included.</span></span></li>
+    <li><b><span class="fr">Planification de la demande</span><span class="en">Demand planning</span></b><span><span class="fr">Prévoir les besoins pour éviter les ruptures comme les surstocks.</span><span class="en">Forecasting needs to avoid both stock-outs and overstock.</span></span></li>
+    <li><b><span class="fr">Gestion des stocks</span><span class="en">Inventory</span></b><span><span class="fr">Péremptions, lots, traçabilité : rien ne se perd.</span><span class="en">Expiry dates, batches, traceability: nothing gets lost.</span></span></li>
+    <li><b><span class="fr">Achats et fournisseurs</span><span class="en">Procurement</span></b><span><span class="fr">Négocier, suivre et sécuriser un réseau de fournisseurs fiable.</span><span class="en">Negotiating, tracking and securing a reliable supplier network.</span></span></li>
+    <li><b><span class="fr">Création digitale</span><span class="en">Digital creation</span></b><span><span class="fr">Raconter la supply chain autrement, sur les réseaux.</span><span class="en">Telling the supply chain story differently, on social media.</span></span></li>
+  </ul>
+</section>
+
+<section id="path">
+  <h2><span class="fr">Mon <i>parcours</i></span><span class="en">My <i>path</i></span></h2>
+  <div class="tl">
+    <div><small>2021</small><h3>Université de Liège</h3><p><span class="fr">Études en Belgique, en français. Le début de tout.</span><span class="en">Studies in Belgium, in French. Where it all started.</span></p></div>
+    <div><small><span class="fr">Aujourd'hui</span><span class="en">Today</span></small><h3>Supply chain pharmaceutique</h3><p><span class="fr">Casablanca, Maroc. Planifier, sécuriser et livrer.</span><span class="en">Casablanca, Morocco. Planning, securing and delivering.</span></p></div>
+    <div><small><span class="fr">En parallèle</span><span class="en">On the side</span></small><h3><span class="fr">Créatrice de contenu</span><span class="en">Digital creator</span></h3><p><span class="fr">Une communauté de 2 300 personnes qui grandit.</span><span class="en">A growing community of 2,300 people.</span></p></div>
+  </div>
+</section>
+
+<section id="contact" class="ct">
+  <h2><span class="fr">Parlons-<i>nous</i></span><span class="en">Let's <i>talk</i></span></h2>
+  <div id="links"></div>
+  <figure class="qr"><img src="zineb-qr.png" alt="QR code" width="200" height="200" onerror="this.parentNode.remove()"><figcaption><span class="fr">Scannez pour enregistrer mon contact.</span><span class="en">Scan to save my contact.</span></figcaption></figure>
+</section>
+</main>
+
+<footer><span class="fr">Fait avec soin pour Zineb.</span><span class="en">Made with care for Zineb.</span></footer>
+
+<audio id="au" loop preload="auto"><source src="zineb.mp3" type="audio/mpeg"><source src="zineb.wav" type="audio/wav"></audio>
+
+<script>
+/* ---- EDIT ME: contact links (leave "" to hide) ---- */
+const CFG={email:"zineb.hajbat@gmail.com",whatsapp:"212600000000",linkedin:"https://www.linkedin.com/in/zineb-hajbat",instagram:"zinebhajbat"};
+/* --------------------------------------------------- */
+const $=s=>document.querySelector(s),au=$('#au'),ld=$('#ld'),L=document.documentElement;
+// contact links
+const ls=[[CFG.email,'mailto:'+CFG.email,CFG.email],[CFG.whatsapp,'https://wa.me/'+CFG.whatsapp,'WhatsApp'],[CFG.linkedin,CFG.linkedin,'LinkedIn'],[CFG.instagram,'https://instagram.com/'+CFG.instagram,'Instagram']];
+$('#links').innerHTML=ls.filter(x=>x[0]).map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[2]}</a>`).join('');
+// supply chain nodes
+const N=[['Fournisseurs','Suppliers'],['Production','Manufacturing'],['Entrepôt froid','Cold storage'],['Distribution','Distribution'],['Pharmacie','Pharmacy']];
+$('#nodes').innerHTML=N.map((n,i)=>{const x=90+i*180;return`<circle class="h" cx="${x}" cy="80" r="16" style="animation-delay:${i*.5}s"/><circle class="n" cx="${x}" cy="80" r="16"/><text class="fr" x="${x}" y="130">${n[0]}</text><text class="en" x="${x}" y="130">${n[1]}</text>`}).join('');
+// language
+const sl=l=>{L.lang=l;$('#lang').textContent=l=='fr'?'EN':'FR';try{localStorage.setItem('lg',l)}catch(e){}};
+try{sl(localStorage.getItem('lg')||'fr')}catch(e){}
+$('#lang').onclick=()=>sl(L.lang=='fr'?'en':'fr');
+// name letters
+document.querySelectorAll('.nm span').forEach((w,j)=>{w.innerHTML=[...w.textContent].map((c,i)=>`<i style="--d:${300+(j*5+i)*70}ms">${c}</i>`).join('')});
+// loader: progress waits for the page to really load
+let p=0,ok=0;addEventListener('load',()=>ok=1);
+const t=setInterval(()=>{p=Math.min(ok?100:90,p+Math.random()*7+2);$('.pc').textContent=Math.floor(p)+'%';if(p>=100){clearInterval(t);setTimeout(()=>ld.classList.add('rdy'),300)}},110);
+// enter = user gesture, so the browser lets the song start
+const mu=$('#mu');
+$('#go').onclick=()=>{ld.classList.add('out');document.body.classList.add('on');au.volume=.7;au.play().then(()=>mu.classList.add('pl')).catch(()=>{})};
+mu.onclick=()=>{if(au.paused){au.play();mu.classList.add('pl')}else{au.pause();mu.classList.remove('pl')}};
+au.addEventListener('error',()=>mu.hidden=true,true);
+// scroll progress
+addEventListener('scroll',()=>{$('#pg').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'},{passive:true});
+// photo tilt
+const w=$('#phw'),ph=$('#ph');
+w.onmousemove=e=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`};
+w.onmouseleave=()=>ph.style.transform='';
+// network background
+const c=$('#bg'),g=c.getContext('2d');let W,H,P=[];
+const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(70,W/18)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+rs();addEventListener('resize',rs);
+(function f(){g.clearRect(0,0,W,H);P.forEach((a,i)=>{a.x=(a.x+a.vx+W)%W;a.y=(a.y+a.vy+H)%H;g.fillStyle='rgba(169,214,207,.5)';g.beginPath();g.arc(a.x,a.y,1.6,0,7);g.fill();for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){g.strokeStyle=`rgba(169,214,207,${.16*(1-d/130)})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}});requestAnimationFrame(f)})();
+</script>
+</body>
+</html>
